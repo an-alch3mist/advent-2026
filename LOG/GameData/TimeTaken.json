@@ -1,0 +1,16 @@
+{
+	"day-01": "an hour",
+	"day-02": "an hour",
+	"day-03": 
+	{
+		"verdict": "couldn't think of optimal way to pick those 4 coords for the square check, the fun part of square check is already implemented, the optimization is todo (no fun part of pathFinding or floodFill or recursive(possibly since there is count of order 2trillion) etc)",
+		"part-a": "2026-12-03 23:50 to 2026-12-04 01:24 -> (squareCheck is already implemented(can't think of edge case that might break it), the problem is how to pick the 4 points(optimization required, could think of just 2 approach (current combinations -> (gotta loop over 2 trillions of combinations) or 4 way walk(-45, +45, 135, 225)deg approach -> requires lotta indexing)))",
+		"part-b": "",
+	},
+	"day-03--redo--after--watching(hint)--jonathan-on-yt": 
+	{
+		"hint": "2 points at a time is all required to know square check and later use a set of points to know weather the other non diagonal coordianates exist too ?",
+		"part-a": "37min",
+		"part-b": "1hr 22min", // (took a while to figure out that opposite diagnal that that sits as (*.5f, *.5f) based must be ignored instead of rounding them up)
+	},
+} 
