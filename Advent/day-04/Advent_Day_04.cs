@@ -25,11 +25,11 @@ namespace SPACE_ADVENT
 		{
 			yield return null;
 			Gather();
-			Logic();
+			yield return Logic();
 			yield return null;
 		}
 
-		void Logic()
+		IEnumerator Logic()
 		{
 			// Debug.Log( GetShortestSeq("rgbvrgbvrgbvrgbvr".toCHAR()).ToNSJson().colorTag("cyan"));
 			// Debug.Log( GetShortestSeq("vbv".toCHAR()).ToNSJson().colorTag("cyan"));
@@ -40,7 +40,16 @@ namespace SPACE_ADVENT
 			for(int i0 = 0; i0 < this.BARCODE.Count; i0 += 1)
 			{
 				string barcode = this.BARCODE[i0];
-				recursive(lineId: i0, barcode.toCHAR());
+				if (barcode.all(_char => (_char == '?')))
+				{
+					DOC[i0] = new List<List<char>>() { new List<char>() { 'r' } };
+				}
+				else
+				{
+					recursive(lineId: i0, barcode.toCHAR());
+					yield return new WaitForSeconds(0.01f);
+				}
+				Debug.Log($"{barcode} minSeqfound: {DOC[i0].Count}".colorTag("cyan"));
 			}
 			Debug.Log(DOC.ToNSJson());
 
@@ -115,7 +124,7 @@ namespace SPACE_ADVENT
 					return minSeq;
 				minSeq.Add(c);
 			}
-			Debug.Log(minSeq.ToNSJson().colorTag("cyan"));
+			// Debug.Log(minSeq.ToNSJson().colorTag("cyan"));
 			return null;
 		}
 		//
