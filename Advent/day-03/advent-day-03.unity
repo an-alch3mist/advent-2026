@@ -128,8 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 141176898}
-  - component: {fileID: 141176900}
-  - component: {fileID: 141176901}
+  - component: {fileID: 141176899}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -152,19 +151,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &141176900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141176897}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d458254eaf8d91409412529fbca1081, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SPACE_ADVENT.Advent_Day_03
---- !u!114 &141176901
+--- !u!114 &141176899
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -173,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 141176897}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6ab0753c2f303a49a4c8213caf462a3, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a62bbd346eef444da262a9dd7e8ef90, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SPACE_ADVENT.Advent_Day_03_REDO__After__Johnathan
+  m_EditorClassIdentifier: Assembly-CSharp::SPACE_ADVENT.Advent_Day_04
 --- !u!1 &434448452
 GameObject:
   m_ObjectHideFlags: 0

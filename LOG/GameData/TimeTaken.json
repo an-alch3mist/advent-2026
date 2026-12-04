@@ -13,4 +13,8 @@
 		"part-a": "37min",
 		"part-b": "1hr 22min", // (took a while to figure out that opposite diagnal that that sits as (*.5f, *.5f) based must be ignored instead of rounding them up)
 	},
+	"day-04":
+	{
+		"part-b": "1hour 30mins", // got the answer(fpr sandbox input) and for the main puzzle gotta optiomize via DOC_COUNT approach (happy with the minSeqIdentifier). 
+	}
 } 
