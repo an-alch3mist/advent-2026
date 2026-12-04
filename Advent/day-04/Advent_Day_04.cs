@@ -36,33 +36,32 @@ namespace SPACE_ADVENT
 
 			// DOC = new Dictionary<int, List<List<char>>>();
 
-			DOC = new Dictionary<int, List<List<char>>>();
+			DOC = new Dictionary<int, int>();
 			for(int i0 = 0; i0 < this.BARCODE.Count; i0 += 1)
 			{
 				string barcode = this.BARCODE[i0];
 				if (barcode.all(_char => (_char == '?')))
 				{
-					DOC[i0] = new List<List<char>>() { new List<char>() { 'r' } };
+					DOC[i0] = 1;
 				}
 				else
 				{
 					recursive(lineId: i0, barcode.toCHAR());
 					yield return new WaitForSeconds(0.01f);
 				}
-				Debug.Log($"{barcode} minSeqfound: {DOC[i0].Count}".colorTag("cyan"));
+				Debug.Log($"{barcode} minSeqfound: {DOC[i0]}".colorTag("cyan"));
 			}
 			Debug.Log(DOC.ToNSJson());
 
 			int sum = 0;
 			DOC.forEach(kvp =>
 			{
-				var SEQ = kvp.Value.sort((a, b) => (a.Count - b.Count));
-				sum += SEQ.getAt(0).Count;
+				sum += kvp.Value;
 			});
 			Debug.Log($"part-a: {sum}");
 		}
 
-		Dictionary<int, List<List<char>>> DOC;
+		Dictionary<int, int> DOC;
 		void recursive(int lineId, List<char> seqSoFar)
 		{
 			// terminal case
@@ -71,11 +70,19 @@ namespace SPACE_ADVENT
 			if (questionIndex == -1)
 			{
 				if (DOC.ContainsKey(lineId) == false)
-					DOC.Add(lineId, new List<List<char>>());
+					DOC.Add(lineId, (int)10e6);
 
 				var shortestSeq = GetShortestSeq(seqSoFar);
 				if (shortestSeq != null)
-					DOC[lineId].Add(shortestSeq);
+				{
+					if (DOC[lineId] > shortestSeq.Count)
+						DOC[lineId] = shortestSeq.Count;
+				}
+				else
+				{
+					if (DOC[lineId] > seqSoFar.Count)
+						DOC[lineId] = seqSoFar.Count;
+				}
 				return;
 			}
 
